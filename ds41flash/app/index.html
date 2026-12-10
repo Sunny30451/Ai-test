@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Account Verwaltung</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GitHub Account Verwaltung</h1>
+      <p>Self-hosted Node.js CRUD-App &middot; Accounts, Repositories, Branches und Commits</p>
+    </div>
+  </header>
+
+  <main>
+    <nav id="tabs" class="tabs" aria-label="Ressourcen"></nav>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Suchen …" aria-label="Suche">
+        <button id="new-entry" class="primary" type="button">Neuer Eintrag</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-title"></h2>
+      <div id="editor-fields" class="form-grid"></div>
+      <p id="editor-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-edit">Abbrechen</button>
+        <button type="submit" class="primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>Lokale Datenhaltung in SQLite &middot; Start mit <code>npm start</code> &middot; <a href="/api">API-Beschreibung</a></p>
+  </footer>
+</body>
+</html>

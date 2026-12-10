@@ -1,0 +1,16 @@
+{
+  "name": "github-account-verwaltung",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted Node.js CRUD-App zur Verwaltung von GitHub-Accounts, Repositories, Branches und Commits.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT"
+}
