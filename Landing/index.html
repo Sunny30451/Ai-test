@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PromptLab – Erfassung und Auswertung von KI-Testprojekten">
+  <title>PromptLab – KI-Testprojekte</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('promptlab.theme') || 'system';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'system';
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="PromptLab Home">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" opacity=".14"/>
+            <path d="M12 27V13h8.2a5 5 0 0 1 0 10H16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25 13v14M29 17v10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>PromptLab</strong>
+          <span class="slogan" data-i18n="slogan">Prompts. Modelle. Ergebnisse.</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Sprache / Language">
+          <button type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <label class="theme-picker">
+          <span class="sr-only" data-i18n="settings.theme">Farbschema</span>
+          <select id="theme-select" aria-label="Farbschema">
+            <option value="light" data-i18n="theme.light">Hell</option>
+            <option value="dark" data-i18n="theme.dark">Dunkel</option>
+            <option value="system" data-i18n="theme.system">System</option>
+          </select>
+        </label>
+
+        <a class="button subtle settings-link" href="#einstellungen">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none">
+            <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.7v-.08A1.7 1.7 0 0 0 10.96 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.52 15 1.7 1.7 0 0 0 6 13.97H6v-2.7h.08A1.7 1.7 0 0 0 7.64 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.9-1.9.06.06A1.7 1.7 0 0 0 11 6.56 1.7 1.7 0 0 0 12 5V5h2.7v.08A1.7 1.7 0 0 0 16.26 6.64a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.9 1.9-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03H22v2.7h-.08A1.7 1.7 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="settings">Einstellungen</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href="#home" data-route="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#projekte" data-route="projekte" data-i18n="nav.projects">Projekte</a></li>
+      <li><a href="#testing" data-route="testing" data-i18n="nav.testing">Testing</a></li>
+      <li><a href="#auswertung" data-route="auswertung" data-i18n="nav.analytics">Auswertung</a></li>
+      <li><a href="#einstellungen" data-route="einstellungen" data-i18n="nav.settings">Einstellungen</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="main">
+    <section class="view" data-view="home">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.eyebrow">Dashboard</p>
+          <h1 data-i18n="home.title">KI-Testprojekte</h1>
+          <p class="lead" data-i18n="home.subtitle">Erfasse Testergebnisse, behalte den Projektstatus im Blick und werte Modellresultate aus.</p>
+        </div>
+        <button type="button" class="button primary" data-action="new-project">
+          <span aria-hidden="true">＋</span> <span data-i18n="project.new">Neues Projekt</span>
+        </button>
+      </div>
+
+      <div class="home-layout">
+        <article class="card active-card">
+          <div class="active-head">
+            <div>
+              <p class="section-label" data-i18n="active.label">Aktives Projekt</p>
+              <h2 id="active-title">–</h2>
+            </div>
+            <span id="active-status" class="badge"></span>
+          </div>
+          <p id="active-description" class="muted"></p>
+
+          <dl class="metrics">
+            <div><dt data-i18n="active.tests">Ergebnisse</dt><dd id="active-test-count">0</dd></div>
+            <div><dt data-i18n="active.last">Letzter Test</dt><dd id="active-last-test">–</dd></div>
+            <div><dt data-i18n="active.average">Ø Score</dt><dd id="active-average">–</dd></div>
+          </dl>
+
+          <div class="divider"></div>
+
+          <div class="form-heading">
+            <div>
+              <h3 data-i18n="result.new">Neues Ergebnis</h3>
+              <p class="muted" data-i18n="result.subtitle">Erfasse ein Modellresultat für das aktive Projekt.</p>
+            </div>
+            <a class="text-link" href="#testing" data-i18n="active.openTesting">Alle Tests ansehen</a>
+          </div>
+
+          <form id="result-form">
+            <fieldset id="result-fields">
+              <div class="form-grid">
+                <label>
+                  <span data-i18n="field.title">Titel</span>
+                  <input name="title" type="text" required maxlength="140" data-i18n-placeholder="placeholder.resultTitle" placeholder="z. B. Prompt-Abfolge 1">
+                </label>
+                <label>
+                  <span data-i18n="field.model">Modell / LLM</span>
+                  <input name="model" type="text" required maxlength="100" list="model-list" data-i18n-placeholder="placeholder.model" placeholder="z. B. deepseek-v4.1-flash">
+                </label>
+                <label>
+                  <span data-i18n="field.status">Status</span>
+                  <select name="status">
+                    <option value="pending" data-i18n="status.pending">Offen</option>
+                    <option value="review" data-i18n="status.review">In Prüfung</option>
+                    <option value="passed" data-i18n="status.passed">Bestanden</option>
+                    <option value="failed" data-i18n="status.failed">Fehlgeschlagen</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="field.score">Score (0–100)</span>
+                  <input name="score" type="number" min="0" max="100" step="1" placeholder="–">
+                </label>
+                <label class="full">
+                  <span data-i18n="field.reference">Archiv / Referenz</span>
+                  <input name="reference" type="text" maxlength="200" data-i18n-placeholder="placeholder.reference" placeholder="z. B. ds41flash.zip oder Branch-Name">
+                </label>
+                <label class="full">
+                  <span data-i18n="field.prompt">Prompt / Prompt-Abfolge</span>
+                  <textarea name="prompt" rows="3" maxlength="4000" data-i18n-placeholder="placeholder.prompt" placeholder="Verwendeter Prompt oder Kurzbeschreibung der Prompt-Abfolge"></textarea>
+                </label>
+                <label class="full">
+                  <span data-i18n="field.notes">Notizen</span>
+                  <textarea name="notes" rows="3" maxlength="4000" data-i18n-placeholder="placeholder.notes" placeholder="Beobachtungen, Fehler, nächste Schritte"></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="reset" class="button ghost" data-i18n="form.reset">Zurücksetzen</button>
+                <button type="submit" class="button primary" data-i18n="result.save">Ergebnis speichern</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div id="no-active" class="empty" hidden>
+            <h3 data-i18n="active.none">Kein aktives Projekt</h3>
+            <p data-i18n="active.noneHint">Lege ein Projekt an, um Ergebnisse zu erfassen.</p>
+            <button type="button" class="button primary" data-action="new-project" data-i18n="project.new">Neues Projekt</button>
+          </div>
+        </article>
+
+        <aside class="card side-card">
+          <h2 data-i18n="summary.title">Projektstatus</h2>
+          <div id="status-summary" class="status-summary"></div>
+          <div class="divider"></div>
+          <h3 data-i18n="recent.title">Letzte Ergebnisse</h3>
+          <ul id="recent-results" class="activity-list"></ul>
+        </aside>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="overview.title">Übersicht aller Test-Projekte</h2>
+            <p class="muted" data-i18n="overview.subtitle">Status, Ergebnisstand und letzte Aktivität auf einen Blick.</p>
+          </div>
+          <a class="text-link" href="#projekte" data-i18n="common.showAll">Alle anzeigen</a>
+        </div>
+        <div id="project-overview" class="project-grid"></div>
+      </article>
+    </section>
+
+    <section class="view" data-view="projekte" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="nav.projects">Projekte</p>
+          <h1 data-i18n="projects.title">Test-Projekte</h1>
+          <p class="lead" data-i18n="projects.subtitle">Projekte anlegen, bearbeiten und das aktive Projekt auswählen.</p>
+        </div>
+        <button type="button" class="button primary" data-action="new-project">
+          <span aria-hidden="true">＋</span> <span data-i18n="project.new">Neues Projekt</span>
+        </button>
+      </div>
+      <article class="card">
+        <div class="toolbar">
+          <input id="project-search" type="search" data-i18n-placeholder="search.placeholder" placeholder="Projekte durchsuchen …" aria-label="Projekte durchsuchen">
+          <select id="project-status-filter" aria-label="Statusfilter">
+            <option value="all" data-i18n="filter.allStatuses">Alle Status</option>
+            <option value="active" data-i18n="status.active">Aktiv</option>
+            <option value="planned" data-i18n="status.planned">Geplant</option>
+            <option value="paused" data-i18n="status.paused">Pausiert</option>
+            <option value="done" data-i18n="status.done">Abgeschlossen</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th data-i18n="table.project">Projekt</th>
+              <th data-i18n="table.status">Status</th>
+              <th data-i18n="table.tests">Tests</th>
+              <th data-i18n="table.updated">Zuletzt aktualisiert</th>
+              <th class="actions-col" data-i18n="table.actions">Aktionen</th>
+            </tr></thead>
+            <tbody id="project-table-body"></tbody>
+          </table>
+        </div>
+        <p id="project-table-empty" class="empty-inline" hidden data-i18n="overview.empty">Noch keine Projekte vorhanden.</p>
+      </article>
+    </section>
+
+    <section class="view" data-view="testing" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="nav.testing">Testing</p>
+          <h1 data-i18n="testing.title">Testergebnisse</h1>
+          <p class="lead" data-i18n="testing.subtitle">Alle erfassten Ergebnisse mit Filter und Verlauf.</p>
+        </div>
+        <button type="button" class="button primary" data-action="new-result">
+          <span aria-hidden="true">＋</span> <span data-i18n="testing.new">Neues Ergebnis</span>
+        </button>
+      </div>
+      <article class="card">
+        <div class="toolbar">
+          <select id="result-project-filter" aria-label="Projektfilter"></select>
+          <select id="result-status-filter" aria-label="Statusfilter">
+            <option value="all" data-i18n="filter.allStatuses">Alle Status</option>
+            <option value="pending" data-i18n="status.pending">Offen</option>
+            <option value="review" data-i18n="status.review">In Prüfung</option>
+            <option value="passed" data-i18n="status.passed">Bestanden</option>
+            <option value="failed" data-i18n="status.failed">Fehlgeschlagen</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th data-i18n="table.test">Test</th>
+              <th data-i18n="table.project">Projekt</th>
+              <th data-i18n="table.model">Modell</th>
+              <th data-i18n="table.status">Status</th>
+              <th data-i18n="table.score">Score</th>
+              <th data-i18n="table.reference">Referenz</th>
+              <th data-i18n="table.date">Datum</th>
+              <th class="actions-col" data-i18n="table.actions">Aktionen</th>
+            </tr></thead>
+            <tbody id="result-table-body"></tbody>
+          </table>
+        </div>
+        <p id="result-table-empty" class="empty-inline" hidden data-i18n="testing.empty">Keine Ergebnisse für diese Auswahl.</p>
+      </article>
+    </section>
+
+    <section class="view" data-view="auswertung" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="nav.analytics">Auswertung</p>
+          <h1 data-i18n="analytics.title">Auswertung</h1>
+          <p class="lead" data-i18n="analytics.subtitle">Kennzahlen und Ergebnisverteilung über alle Projekte.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="card stat"><span data-i18n="analytics.totalProjects">Projekte</span><strong id="stat-projects">0</strong></article>
+        <article class="card stat"><span data-i18n="analytics.totalTests">Tests gesamt</span><strong id="stat-tests">0</strong></article>
+        <article class="card stat"><span data-i18n="analytics.passRate">Bestehensquote</span><strong id="stat-passrate">0 %</strong></article>
+        <article class="card stat"><span data-i18n="analytics.avgScore">Durchschnittsscore</span><strong id="stat-score">–</strong></article>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="card">
+          <h2 data-i18n="analytics.statusDist">Statusverteilung</h2>
+          <div id="status-bars" class="status-bars"></div>
+        </article>
+        <article class="card">
+          <h2 data-i18n="analytics.byModel">Tests je Modell</h2>
+          <div id="model-stats" class="model-stats"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2 data-i18n="analytics.byProject">Ergebnisse je Projekt</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th data-i18n="table.project">Projekt</th>
+              <th data-i18n="table.status">Status</th>
+              <th data-i18n="table.tests">Tests</th>
+              <th data-i18n="status.passed">Bestanden</th>
+              <th data-i18n="status.failed">Fehlgeschlagen</th>
+              <th data-i18n="table.score">Score</th>
+            </tr></thead>
+            <tbody id="analytics-project-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" data-view="einstellungen" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="nav.settings">Einstellungen</p>
+          <h1 data-i18n="settings.title">Einstellungen</h1>
+          <p class="lead" data-i18n="settings.subtitle">Darstellung, Sprache und lokale Daten verwalten.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <article class="card">
+          <h2 data-i18n="settings.appearance">Darstellung &amp; Sprache</h2>
+          <div class="settings-form">
+            <label><span data-i18n="settings.language">Sprache</span>
+              <select id="settings-language">
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <label><span data-i18n="settings.theme">Farbschema</span>
+              <select id="settings-theme">
+                <option value="light" data-i18n="theme.light">Hell</option>
+                <option value="dark" data-i18n="theme.dark">Dunkel</option>
+                <option value="system" data-i18n="theme.system">System</option>
+              </select>
+            </label>
+            <label><span data-i18n="settings.activeProject">Aktives Projekt</span>
+              <select id="settings-active-project"></select>
+            </label>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 data-i18n="settings.data">Datenverwaltung</h2>
+          <p class="muted" data-i18n="settings.storageNote">Alle Daten werden ausschließlich lokal in diesem Browser gespeichert.</p>
+          <div class="settings-actions">
+            <button type="button" class="button" id="export-data" data-i18n="settings.export">JSON exportieren</button>
+            <label class="button file-button">
+              <span data-i18n="settings.import">JSON importieren</span>
+              <input id="import-data" type="file" accept="application/json,.json" hidden>
+            </label>
+            <button type="button" class="button" id="reset-demo" data-i18n="settings.resetDemo">Demo-Daten zurücksetzen</button>
+            <button type="button" class="button danger" id="clear-data" data-i18n="settings.clear">Alle Daten löschen</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span data-i18n="slogan">Prompts. Modelle. Ergebnisse.</span>
+      <span class="footer-stat"><strong id="footer-project-count">0</strong> <span data-i18n="footer.projects">Projekte</span></span>
+      <span class="footer-stat"><strong id="footer-test-count">0</strong> <span data-i18n="footer.tests">Tests</span></span>
+      <a href="https://vmd200786.contaboserver.net/portal2/" target="_blank" rel="noopener noreferrer">Skillportal</a>
+      <a href="https://vmd200786.contaboserver.net/skill-hub/" target="_blank" rel="noopener noreferrer">Skill-Hub</a>
+    </div>
+  </footer>
+
+  <datalist id="model-list">
+    <option value="deepseek-v4.1-flash"></option>
+    <option value="deepseek-v4-pro"></option>
+    <option value="glm-5.4"></option>
+    <option value="glm-5.3"></option>
+    <option value="glm-5.3-flash"></option>
+    <option value="kimi-k3.1-pro"></option>
+    <option value="kimi-k3"></option>
+    <option value="minimax-m3.1-flash"></option>
+    <option value="mimo-v2.6-pro"></option>
+    <option value="mistral-large-4"></option>
+    <option value="gemma4"></option>
+    <option value="nemotron-3-super"></option>
+    <option value="gpt-oss"></option>
+  </datalist>
+
+  <dialog id="project-dialog">
+    <form id="project-form">
+      <input type="hidden" name="id">
+      <h2 id="project-dialog-title" data-i18n="common.createProject">Projekt anlegen</h2>
+      <div class="form-grid">
+        <label class="full">
+          <span data-i18n="field.projectTitle">Projekttitel</span>
+          <input name="title" type="text" required maxlength="120" data-i18n-placeholder="placeholder.projectTitle" placeholder="z. B. GitHub Account Verwaltung">
+        </label>
+        <label class="full">
+          <span data-i18n="field.status">Status</span>
+          <select name="status">
+            <option value="active" data-i18n="status.active">Aktiv</option>
+            <option value="planned" data-i18n="status.planned">Geplant</option>
+            <option value="paused" data-i18n="status.paused">Pausiert</option>
+            <option value="done" data-i18n="status.done">Abgeschlossen</option>
+          </select>
+        </label>
+        <label class="full">
+          <span data-i18n="field.description">Beschreibung</span>
+          <textarea name="description" rows="4" maxlength="1000" data-i18n-placeholder="placeholder.description" placeholder="Kurzbeschreibung des Testprojekts"></textarea>
+        </label>
+      </div>
+      <p id="project-form-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button ghost" id="cancel-project" data-i18n="common.cancel">Abbrechen</button>
+        <button type="submit" class="button primary" data-i18n="common.save">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
