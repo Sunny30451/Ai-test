@@ -1,8 +1,10 @@
 # Bewertungskriterien fuer LLM-Resultate
 
-**Version:** 1.0
+**Version:** 1.0 (K1–K6-Teilbewertung)
 **Geltung:** alle ZIP-Archive der fest definierten Prompt-Abfolge im Repository `Sunny30451/Ai-test`
 **Ziel der Bewertung:** Eignung der entpackten Dateien als Verwaltungs-App fuer GitHub-Accounts, bestehend aus einem Datenbank-Modell und einem CRUD-Interface.
+
+> **Maßgeblich für die abschließende Bewertung:** [Analyse-Bewertungs-Matrix.md](Analyse-Bewertungs-Matrix.md) (Version 2.0). Die hier definierten K1–K6 liefern dort das Bewertungs-Resultat **B**, das mit 25 % in den Gesamtscore eingeht.
 
 ## 1. Bewertungsgegenstand und Abgrenzung
 
