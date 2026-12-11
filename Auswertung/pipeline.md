@@ -162,7 +162,9 @@ Falls keine Git-Identitaet gesetzt ist, nur **repository-lokal** eine neutrale A
 **Aktion:**
 - `Auswertung/Bewertung-Template.md` nach `<Archivname>/Analyse/Bewertung.md` uebernehmen.
 - Kriterien, Gewichte und Berechnung aus `Auswertung/Bewertungskriterien.md` anwenden.
-- Alle Platzhalter ersetzen; Noten mit Belegen begruenden; Punkte und Summe nachrechnen.
+- Zusaetzlich `Auswertung/Analyse-Bewertungs-Matrix.md` anwenden: Anforderungs-/Funktionsmatrix, Promptqualitaet P, Funktionserfuellung F, Fehlerqualitaet Q, Reproduzierbarkeit D und Gesamtscore G berechnen.
+- Prompt-Ergebnis-Relation (Delta = B - P) und alle Gueltigkeits-/KO-Regeln ausweisen.
+- Alle Platzhalter ersetzen; Noten mit Belegen begruenden; Punkte und Summen nachrechnen.
 - Die neu zu erstellende App nicht in die Note einrechnen.
 
 **Ergebnis:** Vollstaendige `Bewertung.md` inklusive SHA-256, Datum, Branch und Gesamturteil.
@@ -227,7 +229,7 @@ Vor dem zweiten Commit muessen alle Punkte erfuellt sein:
 - [ ] Branch und Ordnername entsprechen dem Archivnamen.
 - [ ] Originaldateien sind nachweislich unveraendert (P06 wiederholt).
 - [ ] ZIP liegt ausschliesslich unter `<Archivname>/zip/`.
-- [ ] `Bewertung.md` enthaelt keine Platzhalter; Gewichte, Punkte und Summe sind korrekt.
+- [ ] `Bewertung.md` enthaelt keine Platzhalter; P, F, B, Q, D und G sind korrekt berechnet; Prompt-Ergebnis-Relation und Gueltigkeitsregeln sind geprueft.
 - [ ] `To-do-Liste.md` beschreibt den tatsaechlichen Start.
 - [ ] `fixes.md` existiert genau dann, wenn Fehler festgestellt wurden.
 - [ ] `app/package.json` ist gueltig; `npm start` funktioniert; `index.html` wird ausgeliefert.

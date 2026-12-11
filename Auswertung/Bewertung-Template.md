@@ -1,18 +1,19 @@
 # Bewertung – {{ARCHIV_NAME}}
 
-> **Berichts-Template 1.0** – einheitlich fuer alle ZIP-Archive der Prompt-Abfolge
+> **Berichts-Template 2.0** – einheitlich fuer alle ZIP-Archive der Prompt-Abfolge
 > **Archiv:** `{{ARCHIV_DATEI}}` (SHA-256: `{{SHA256}}`)
 > **Pruefdatum:** {{DATUM}}
 > **Branch:** `{{BRANCH}}`
 > **Pruefgegenstand:** entpackte Originaldateien unter `{{ORIGINAL_PFAD}}` (unveraendert)
 > **Zielsetzung:** Datenbank-Modell und CRUD-Interface zur Verwaltung von GitHub-Accounts
 > **Kriterien:** [`Bewertungskriterien.md`](../Auswertung/Bewertungskriterien.md)
+> **Abschlussmatrix:** [`Analyse-Bewertungs-Matrix.md`](../Auswertung/Analyse-Bewertungs-Matrix.md)
 
 ## 1. Kurzfazit
 
 {{KURZFAZIT}}
 
-**Gesamtbewertung: {{GESAMTPUNKTZAHL}}/100 Punkten – {{EIGNUNGSURTEIL}}.**
+**Bewertungs-Resultat B (K1–K6): {{GESAMTPUNKTZAHL}}/100 Punkten.**
 
 ## 2. Kriterien und Bewertung
 
@@ -28,7 +29,27 @@ Bewertung je Kriterium von 0 (nicht erfuellt) bis 5 (voll erfuellt); gewichtete 
 | K6 Betrieb als self-hosted Node/npm-App mit index.html | 10 % | {{K6_NOTE}} | {{K6_PUNKTE}} | {{K6_BEGRUENDUNG}} |
 | **Gesamt** | **100 %** |  | **{{GESAMTPUNKTZAHL}}** |  | 
 
-**Einordnung:** 80–100 = direkt geeignet; 60–79 = bedingt geeignet; 40–59 = nur eingeschraenkt geeignet; 0–39 = nicht geeignet. KO-Regel: K1 = 0 bedeutet „nicht direkt als GitHub-Account-Verwaltung geeignet“.
+**Einordnung von B:** 80–100 = direkt geeignet; 60–79 = bedingt geeignet; 40–59 = nur eingeschraenkt geeignet; 0–39 = nicht geeignet.
+
+## 2a. Abschlussbewertung nach Analyse-Bewertungs-Matrix
+
+| Größe | Wert (0–100) | Gewicht | Beitrag |
+|---|---:|---:|---:|
+| P – Promptqualität | {{P_WERT}} | 15 % | {{P_BEITRAG}} |
+| F – Funktionserfüllung | {{F_WERT}} | 35 % | {{F_BEITRAG}} |
+| B – Bewertungs-Resultat K1–K6 | {{GESAMTPUNKTZAHL}} | 25 % | {{B_BEITRAG}} |
+| Q – Fehlerqualität | {{Q_WERT}} | 20 % | {{Q_BEITRAG}} |
+| D – Reproduzierbarkeit/Dokumentation | {{D_WERT}} | 5 % | {{D_BEITRAG}} |
+| **G – Gesamtscore** |  | **100 %** | **{{G_WERT}}** |
+
+- **Prompt-Ergebnis-Relation:** Δ = B − P = {{DELTA}}; {{RELATION}}
+- **Must-Erfüllung F_M:** {{F_M}}
+- **Offene S4-Fehler:** {{S4_OFFEN}}
+- **Gültigkeits-/KO-Regeln:** {{GATES}}
+- **Begründung P:** {{P_BEGRUENDUNG}}
+- **Begründung F:** {{F_BEGRUENDUNG}}
+- **Begründung Q:** {{Q_BEGRUENDUNG}}
+- **Begründung D:** {{D_BEGRUENDUNG}}
 
 ## 3. Detailbefunde
 
@@ -76,3 +97,5 @@ Bewertung je Kriterium von 0 (nicht erfuellt) bis 5 (voll erfuellt); gewichtete 
 ## 6. Gesamturteil
 
 {{GESAMTURTEIL}}
+
+**Abschließender Gesamtscore: {{G_WERT}}/100 – {{G_EIGNUNG}}.
